@@ -79,3 +79,5 @@ footer b{color:var(--gold);letter-spacing:.14em}.fine{font-size:.86rem}
 .toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:700;border-radius:999px;padding:.75rem 1.3rem;z-index:70;box-shadow:0 14px 36px rgba(0,0,0,.45);max-width:92vw;text-align:center}
 @media(max-width:640px){.scoreboard{grid-template-columns:repeat(2,1fr)}.topbar nav a:not(.nav-cta){display:none}.grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}.flood{grid-template-columns:repeat(3,10px)}.flood i{width:10px;height:10px}.r-actions{flex-direction:row;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
