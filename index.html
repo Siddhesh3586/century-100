@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Century — 100 Live Projects | Project #100</title>
+<meta name="description" content="Century is project #100: all 100 live projects by Siddhesh Mahadik in one floodlit stadium — search, filter, spin for a random project, collect visited stamps and download a share card.">
+<meta property="og:title" content="Century — 100 Live Projects">
+<meta property="og:description" content="17–30 December 2026. One hundred live projects. The last one is this page.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a120c'/%3E%3Ctext x='50' y='66' font-size='42' text-anchor='middle' fill='%23f5c542' font-family='Arial Black' font-weight='900'%3E100%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Century home"><span class="brand-ball" aria-hidden="true">100</span> CENTURY</a>
+  <nav aria-label="Sections">
+    <a href="#hundred">The Hundred</a><a href="#eras">The Run</a><a href="#share">Share</a>
+    <a class="nav-cta" href="https://siddhesh3586.github.io/" target="_blank" rel="noopener">Portfolio ↗</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="beam beam-l" aria-hidden="true"></div><div class="beam beam-r" aria-hidden="true"></div>
+    <div class="flood flood-l" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="flood flood-r" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="kicker">17–30 DECEMBER 2026 · PROJECT #100 · THE LAST BUILD</p>
+    <div class="big100" aria-hidden="true"><span data-count="100">0</span><em>*</em></div>
+    <h1 id="hero-title">One hundred live projects.<br><span class="gold">This page is the hundredth.</span></h1>
+    <p class="lede">Fourteen days of building in public — AI products, SaaS tools, money planners, everyday utilities, games, sensors, 3D worlds, browser ML and pro offline tools. Every one deployed, every one clickable. The century is complete, and the scoreboard below holds all hundred.</p>
+    <div class="hero-actions">
+      <button class="btn btn-gold" id="celebrate" type="button">🎉 Fire the confetti</button>
+      <button class="btn btn-ghost" id="spinHero" type="button">🎲 Spin a random project</button>
+      <a class="btn btn-ghost" href="#hundred">Walk the hundred ↓</a>
+    </div>
+    <div class="scoreboard" role="list" aria-label="Final scoreboard">
+      <div role="listitem"><b data-count="100">0</b><span>live projects</span></div>
+      <div role="listitem"><b data-count="14">0</b><span>days, 17–30 Dec</span></div>
+      <div role="listitem"><b data-count="6">0</b><span>categories</span></div>
+      <div role="listitem"><b><span id="visitedCount">0</span>/100</b><span>you have explored</span></div>
+    </div>
+    <p class="honest">Honest scorekeeping: every project below links to its real live site. Some are full products, some are labelled demos with sample data — each page says which. Nothing here claims a backend it does not have.</p>
+  </section>
+
+  <section class="roulette" aria-labelledby="roulette-title">
+    <div class="section-head"><p class="kicker dark">CAN'T CHOOSE?</p><h2 id="roulette-title">The project roulette</h2>
+    <p>One tap, one random live project from the hundred. Open it, and it earns a gold stamp on your wall.</p></div>
+    <div class="roulette-card" id="rouletteCard" aria-live="polite">
+      <div class="r-icon" id="rIcon" aria-hidden="true">💯</div>
+      <div class="r-body"><p class="r-cat" id="rCat">📚 Learn &amp; Create</p><h3 id="rName">Century — Project #100</h3><p id="rDesc">The final build. You are standing in it — spin to leave the stadium and visit one of the other ninety-nine.</p></div>
+      <div class="r-actions"><button class="btn btn-gold" id="spinBtn" type="button">🎲 Spin</button>
+      <a class="btn btn-dark" id="rOpen" href="https://siddhesh3586.github.io/century-100/" target="_blank" rel="noopener">Open live ↗</a></div>
+    </div>
+  </section>
+
+  <section class="hundred" id="hundred" aria-labelledby="hundred-title">
+    <div class="section-head light"><p class="kicker">THE FULL SCORECARD</p><h2 id="hundred-title">The Hundred</h2>
+    <p>All 100 projects, grouped by category. Search a name, tap a category, tap any tile for its story and live link. Gold stamp = you opened it from here.</p></div>
+    <div class="controls">
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search 100 projects… try “PDF”, “3D”, “cricket”" aria-label="Search projects"></label>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    </div>
+    <p class="showing" id="showing" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><p>🏟️</p><h3>The stadium is empty for that search</h3><p>Try a shorter word, or clear the filter to bring all hundred back.</p><button class="btn btn-gold" id="clearFilters" type="button">Show all 100</button></div>
+    <aside class="detail" id="detail" aria-live="polite" hidden>
+      <button class="detail-close" id="detailClose" type="button" aria-label="Close project detail">✕</button>
+      <div class="d-icon" id="dIcon" aria-hidden="true">💯</div>
+      <div><p class="r-cat" id="dCat"></p><h3 id="dName"></h3><p id="dDesc"></p>
+      <a class="btn btn-gold" id="dOpen" href="#" target="_blank" rel="noopener">Open live project ↗</a></div>
+    </aside>
+  </section>
+
+  <section class="eras" id="eras" aria-labelledby="eras-title">
+    <div class="section-head"><p class="kicker dark">HOW THE CENTURY WAS SCORED</p><h2 id="eras-title">The run, era by era</h2>
+    <p>Step through the innings. Each era raised the bar on a new axis — that was the rule: every day better than the last.</p></div>
+    <div class="era-stage">
+      <div class="era-num" id="eraNum" aria-hidden="true">01</div>
+      <div class="era-body"><p class="r-cat" id="eraDates"></p><h3 id="eraTitle"></h3><p id="eraDesc"></p><p class="era-proof" id="eraProof"></p></div>
+    </div>
+    <div class="era-nav">
+      <button class="btn btn-dark" id="eraPrev" type="button">← Previous era</button>
+      <div class="era-dots" id="eraDots" role="group" aria-label="Choose era"></div>
+      <button class="btn btn-dark" id="eraNext" type="button">Next era →</button>
+    </div>
+  </section>
+
+  <section class="share" id="share" aria-labelledby="share-title">
+    <div class="section-head light"><p class="kicker">TAKE THE TROPHY HOME</p><h2 id="share-title">Your century share card</h2>
+    <p>Press a 1080×1350 card with the final numbers, download it, and post it anywhere. Or copy a ready caption.</p></div>
+    <div class="share-wrap">
+      <canvas id="shareCanvas" width="1080" height="1350" aria-label="Preview of the 100 projects share card"></canvas>
+      <div class="share-actions">
+        <button class="btn btn-gold" id="downloadCard" type="button">⬇ Download share card PNG</button>
+        <button class="btn btn-ghost" id="copyCaption" type="button">Copy caption</button>
+        <button class="btn btn-ghost" id="celebrate2" type="button">🎉 One more confetti</button>
+        <p class="caption-preview" id="captionPreview"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><b>CENTURY</b> · Project #100 of 100 · Built by Siddhesh Mahadik, Rasayani/Panvel, Maharashtra</p>
+  <p><a href="https://siddhesh3586.github.io/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://github.com/Siddhesh3586" target="_blank" rel="noopener">GitHub</a> · <a href="https://siddhesh3586.github.io/journeymap-expedition/" target="_blank" rel="noopener">JourneyMap #96</a> · <a href="https://siddhesh3586.github.io/thankyou-wall/" target="_blank" rel="noopener">ThankYou Wall #99</a></p>
+  <p class="fine">* The asterisk is for the asterisk: 100 projects, all live, all clickable, demo data labelled where it exists. Not out. 🏏</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="gsap-enhance.js" defer></script>
+</body>
+</html>
